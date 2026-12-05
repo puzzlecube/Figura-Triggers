@@ -110,6 +110,7 @@ end
 --@param child Trigger
 --@return self
 function trigger:addChildren(...)
+   local _reg = trigger.register
    self.children = self.children or {}
    for i,child in ipairs({...}) do
       if child.parent then
@@ -122,7 +123,7 @@ function trigger:addChildren(...)
 	 for _,c in pairs(this.parent.children) do
 	    c.register = nil
 	 end
-	 return this
+	 return _reg(this,func,name)
       end
    end
    return self
