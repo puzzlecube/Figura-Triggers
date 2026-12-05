@@ -67,8 +67,9 @@ function trigger:remove(name,noUpdate)
    end
    if not self.event or noUpdate or self.required then
       return 0
+   elseif #self.funcs == 0 then
+      self.event:remove(self.id)
    end
-   self.event:remove(self.id)
    return 0
 end
 
